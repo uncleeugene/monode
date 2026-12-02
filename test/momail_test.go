@@ -3,7 +3,7 @@ package test
 import (
 	"testing"
 
-	momail "uncleeugene.kz/momail/config"
+	momail "github.com/uncleeugene/momail/config"
 )
 
 // momail must load the examples and the reference too: its part of each,

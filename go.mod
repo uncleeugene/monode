@@ -3,6 +3,7 @@ module github.com/uncleeugene/monode
 go 1.25.6
 
 require (
+	github.com/uncleeugene/momail v0.6.3-alpha
 	github.com/uncleeugene/motoss v0.4.0
 	gopkg.in/yaml.v3 v3.0.1
 )
@@ -19,7 +20,4 @@ require (
 	modernc.org/mathutil v1.5.0 // indirect
 	modernc.org/memory v1.5.0 // indirect
 	modernc.org/sqlite v1.23.1 // indirect
-	uncleeugene.kz/momail v0.6.2-alpha
 )
-
-replace uncleeugene.kz/momail => github.com/uncleeugene/momail v0.6.2-alpha
