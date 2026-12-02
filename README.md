@@ -9,6 +9,20 @@ in two containers, with one configuration file for all three.
 | [motoss](https://github.com/uncleeugene/motoss) | the tosser: unpacks and tosses incoming mail into an SQLite message base, packs outgoing mail, areafix and filefix. |
 | [moread](https://github.com/uncleeugene/moread) | the reader: read and write echomail and netmail in a browser, in the spirit of GoldED. |
 
+![moread in its GoldED theme: areas, a threaded message list, a message with its quote](screenshots/moread-golded.png)
+
+*moread in its GoldED theme, three columns, threads on.*
+
+![momail's dashboard: the outbound queue, jobs, recent sessions](screenshots/momail-overview.png)
+
+*momail's dashboard: mail waiting to go out, jobs with their last runs, and recent sessions.*
+
+![momail's traffic charts: bytes and sessions per day](screenshots/momail-traffic.png)
+
+*momail's traffic for the last 30 days.*
+
+(The node, people and traffic in the screenshots are made up.)
+
 All three read the same `node.yaml`. Its format is described in motoss's
 [node configuration spec](https://github.com/uncleeugene/motoss/blob/main/docs/node-config-spec.md).
 
