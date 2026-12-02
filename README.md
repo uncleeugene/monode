@@ -112,8 +112,10 @@ does not stop the other.
 
 ## Tests
 
-`go test ./...` loads both examples and the reference with motoss, and
-checks that the reference mentions every setting motoss has.
+`go test ./...` loads both examples and the reference with motoss and
+momail, and checks that the reference mentions every setting motoss has.
+The versions tested are the ones in `go.mod` (momail's module is named
+`uncleeugene.kz/momail`; a `replace` line fetches it from GitHub).
 
 ## License
 
