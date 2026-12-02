@@ -1,0 +1,4 @@
+# Your node's configuration (it holds every password) and its data.
+/config/*
+!/config/.gitkeep
+/data/

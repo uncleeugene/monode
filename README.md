@@ -1,0 +1,120 @@
+# monode
+
+A FidoNet node, or point, in Docker: the mailer, the tosser and the reader
+in two containers, with one configuration file for all three.
+
+| Part | What it does |
+|---|---|
+| [momail](https://github.com/uncleeugene/momail) | the mailer: BinkP sessions with your links, the outbound queue, a web dashboard and an API. It runs the tosser. |
+| [motoss](https://github.com/uncleeugene/motoss) | the tosser: unpacks and tosses incoming mail into an SQLite message base, packs outgoing mail, areafix and filefix. |
+| [moread](https://github.com/uncleeugene/moread) | the reader: read and write echomail and netmail in a browser, in the spirit of GoldED. |
+
+All three read the same `node.yaml`. Its format is described in motoss's
+[node configuration spec](https://github.com/uncleeugene/motoss/blob/main/docs/node-config-spec.md).
+
+## What is here
+
+| File | |
+|---|---|
+| [`docker-compose.yaml`](docker-compose.yaml) | the two services, their ports and folders |
+| [`momail.Dockerfile`](momail.Dockerfile) | momail with motoss in one image (momail runs the tosser, so it lives in the mailer's container) |
+| [`node.reference.yaml`](node.reference.yaml) | every setting of the three programs, with what it does, its default, and how the programs work together |
+| [`examples/node.yaml`](examples/node.yaml) | a node: an uplink, a downlink, a point, a few areas |
+| [`examples/point.yaml`](examples/point.yaml) | a point: one boss, which it polls for mail |
+| `config/` | where your `node.yaml` goes (ignored by git: it holds every password) |
+
+The two containers:
+
+- **momail**: the mailer, with **motoss** in the same image. momail runs
+  motoss after sessions that brought files, when moread asks, and on a
+  schedule.
+- **moread**: the reader, built from its own repository.
+
+Docker restarts each on its own and keeps their logs apart; restarting one
+does not stop the other.
+
+## Setting up
+
+1. **The configuration.** Copy an example and fill it in:
+
+   ```
+   cp examples/node.yaml config/node.yaml      # or examples/point.yaml
+   ```
+
+   Change the node (or point) address, your links, their passwords and
+   hosts, your areas, and `mailer.api_token`. The addresses, hosts and
+   passwords in the examples are made up. `node.reference.yaml` explains
+   every setting.
+
+   If your node already runs momail, motoss and moread with their own files,
+   write `node.yaml` from them instead:
+
+   ```
+   motoss node-config --mailer config.yaml --tosser motoss.yaml --reader moread.yaml -o config/node.yaml
+   ```
+
+   then change its paths to the containers' (`/home/ftn/data/...`) and keep
+   the settings the examples mark "Docker" (`reader.listen`,
+   `reader.mailer.url`, `mailer.api_token`).
+
+2. **The data folder**, owned by the containers' user (uid 1000), and a
+   private configuration:
+
+   ```
+   mkdir -p data/{mail,nodelist,flags,outbound} data/inbound/{unprotected,partial,temp}
+   sudo chown -R 1000:1000 data config
+   chmod 600 config/node.yaml
+   ```
+
+   Existing mail and outbound go in `data`, under the paths `node.yaml`
+   gives (`data/mail/msgbase.sqlite` and so on).
+
+3. **Start**, and set moread's password from the setup code in its log:
+
+   ```
+   docker compose up -d --build
+   docker compose logs moread
+   ```
+
+   Then open http://127.0.0.1:8090.
+
+## A point
+
+`examples/point.yaml` is a point of a node: its only link is the boss.
+
+- momail calls the boss every hour (a task with `action: "poll ..."`), and
+  at once when you have written something.
+- All netmail is routed through the boss, and areas the boss sends are
+  created by themselves (`autocreate`).
+- Nobody calls a point, so the BinkP port need not be published: remove
+  `24554:24554` from `docker-compose.yaml`.
+
+## Notes
+
+- **`config` is mounted as a folder**, writable for momail's container:
+  motoss saves areafix subscriptions and new areas by writing a new file
+  beside `node.yaml` and renaming it over the old one, which a single-file
+  mount refuses. moread mounts it read-only.
+- **momail reloads** only when its own part of `node.yaml` changes, so
+  motoss's areafix edits do not restart the mailer.
+- **momail's API** is reachable only on the compose network (moread uses
+  it as `http://momail:8080`). Publish `127.0.0.1:8080:8080` in the compose
+  file to use momail's dashboard from the host.
+- **moread** is published on 127.0.0.1 only. To reach it from elsewhere,
+  put a reverse proxy with HTTPS in front and set `secure_cookie: true` in
+  the `reader` section.
+- **The first toss** with `search_index: true` builds the full-text index
+  of the whole message base, silently; on a big base that takes minutes.
+  Later runs only index new mail.
+- **Time zone:** `TZ` in `docker-compose.yaml`.
+- **Versions:** `MOMAIL_VERSION` and `MOTOSS_VERSION` in
+  `momail.Dockerfile`, and the tag in moread's `build:` line.
+
+## Tests
+
+`go test ./...` loads both examples and the reference with motoss, and
+checks that the reference mentions every setting motoss has.
+
+## License
+
+MIT

@@ -1,0 +1,89 @@
+# A point: node.yaml for the two containers (momail with motoss, and
+# moread), for a point of a node, here 2:9999/999.1 of 2:9999/999.
+#
+# Copy it to config/node.yaml and fill in your point address, your boss
+# node and the password your boss gave you. The addresses, hosts and
+# passwords here are made up. Every setting is explained in
+# node.reference.yaml.
+#
+# A point has one link, its boss: it calls the boss for its mail, now and
+# then and whenever it has something to send, and nobody calls it. So the
+# BinkP port need not be published (see docker-compose.yaml).
+#
+# The file holds every password: chmod 600.
+
+node:
+  name: Your Point
+  sysop: Your Name
+  location: Your City, Your Country
+  addresses:
+    - 2:9999/999.1
+
+paths:
+  secure_inbound: /home/ftn/data/inbound
+  insecure_inbound: /home/ftn/data/inbound/unprotected
+  outbound: /home/ftn/data/outbound
+  message_base: /home/ftn/data/mail/msgbase.sqlite
+  nodelist_dir: /home/ftn/data/nodelist
+  flags: /home/ftn/data/flags
+
+links:
+  # The boss: the node this is a point of. All mail comes from it and goes
+  # to it.
+  - address: 2:9999/999
+    name: Boss Sysop
+    password: pointpw
+    mailer:
+      host: boss.example.org:24554
+    tosser:
+      areafix_password: afixpw
+      # Areas the boss sends that are not in the list below are created.
+      autocreate: true
+
+mailer:
+  port: 24554
+  api_port: 8080
+  # Docker: change it; moread uses it over the compose network.
+  api_token: change-me
+  log_file: /home/ftn/data/logs/momail.log
+  temp_inbound: /home/ftn/data/inbound/partial
+  tosser:
+    after_session: true
+  tasks:
+    # Call the boss every hour for mail waiting there. (Mail you write is
+    # sent at once: moread asks for a toss, and momail calls with it.)
+    - cron_spec: "@hourly"
+      action: "poll 2:9999/999"
+    - cron_spec: "0 3 * * *"
+      command: "motoss purge"
+
+tosser:
+  paths:
+    temp_inbound: /home/ftn/data/inbound/temp
+    temp_outbound: /home/ftn/data/outbound/temp
+    log_file: /home/ftn/data/logs/motoss.log
+  special_areas:
+    netmail: NETMAIL
+    bad: BAD
+    dupe: DUPE
+  search_index: true
+  area_defaults:
+    charset: CP866
+    # A point keeps less: three months, and at most 5000 per area.
+    purge_days: 90
+    max_messages: 5000
+  # All netmail goes through the boss.
+  routes:
+    - via: 2:9999/999
+      to: ["*"]
+  # Areas you read; subscribe to more by netmail to your boss's areafix
+  # (moread can write it), and new ones appear here by themselves.
+  areas:
+    - tag: FIDOTEST
+      links: [2:9999/999]
+
+reader:
+  listen: 0.0.0.0:8090
+  origin: Your Point, Your City
+  mailer:
+    url: http://momail:8080

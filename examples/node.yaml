@@ -1,0 +1,131 @@
+# A node: node.yaml for the two containers (momail with motoss, and moread).
+#
+# Copy it to config/node.yaml and fill in your node, links and areas. The
+# addresses, hosts and passwords here are made up. Every setting is
+# explained in node.reference.yaml.
+#
+# Or write config/node.yaml from the files you already have:
+#
+#     motoss node-config --mailer config.yaml --tosser motoss.yaml \
+#                        --reader moread.yaml -o config/node.yaml
+#
+# then change its paths to the containers' (/home/ftn/data/...) and keep
+# the settings marked "Docker" below.
+#
+# The file holds every password: chmod 600.
+
+node:
+  name: Your Station
+  sysop: Your Name
+  location: Your City, Your Country
+  # The first is the main address; the others are AKAs.
+  addresses:
+    - 2:9999/999
+
+# Folders more than one program uses. Inside the containers, ./data is
+# /home/ftn/data in both.
+paths:
+  secure_inbound: /home/ftn/data/inbound
+  insecure_inbound: /home/ftn/data/inbound/unprotected
+  # The outbound root: motoss writes to its "outbound" folder, momail sends
+  # from it and from the other zones' "outbound.ZZZ".
+  outbound: /home/ftn/data/outbound
+  message_base: /home/ftn/data/mail/msgbase.sqlite
+  nodelist_dir: /home/ftn/data/nodelist
+  # moread raises flags/moread.poke when momail's API cannot be reached.
+  flags: /home/ftn/data/flags
+
+# Each link once. momail reads the links with a "mailer" block, motoss
+# those with a "tosser" block ({} is enough).
+links:
+  # Your uplink. "password" is the session password and the packet
+  # password (motoss: at most 8 characters).
+  - address: 2:9999/1
+    name: Uplink Sysop
+    password: secret
+    mailer:
+      host: uplink.example.org:24554
+    tosser:
+      areafix_password: afixpw
+
+  # A downlink that calls you: no host. Mail for it waits until it calls.
+  - address: 2:9999/998
+    name: Downlink Sysop
+    password: downpw
+    mailer: {}
+    tosser:
+      echo_flavor: hold
+      netmail_flavor: hold
+      file_flavor: hold
+
+  # Your point (examples/point.yaml is its side): it calls in, its mail is
+  # held for it.
+  - address: 2:9999/999.1
+    name: Your Name
+    password: pointpw
+    mailer: {}
+    tosser:
+      echo_flavor: hold
+      netmail_flavor: hold
+      file_flavor: hold
+
+# momail's own settings.
+mailer:
+  port: 24554
+  api_port: 8080
+  # Docker: moread reaches the API over the compose network, so it needs a
+  # token. Change it.
+  api_token: change-me
+  log_file: /home/ftn/data/logs/momail.log
+  # Files being received, kept to resume them; not the tosser's temp_inbound.
+  temp_inbound: /home/ftn/data/inbound/partial
+  # momail runs motoss (in its container) after sessions that brought
+  # files, when moread asks, and when a task says run: toss. The command is
+  # filled in.
+  tosser:
+    after_session: true
+  tasks:
+    # Toss now and then anyway, in case mail came in another way.
+    - cron_spec: "@every 30m"
+      run: toss
+    # Remove old messages once a night (areas' purge_days, max_messages).
+    - cron_spec: "0 3 * * *"
+      command: "motoss purge"
+
+# motoss's own settings.
+tosser:
+  paths:
+    # Where bundles are unpacked before tossing.
+    temp_inbound: /home/ftn/data/inbound/temp
+    temp_outbound: /home/ftn/data/outbound/temp
+    log_file: /home/ftn/data/logs/motoss.log
+  special_areas:
+    netmail: NETMAIL
+    bad: BAD
+    dupe: DUPE
+  # A full-text index, for moread's search across all areas. Built on the
+  # first run, which takes a while on a big base.
+  search_index: true
+  area_defaults:
+    charset: CP866
+  # Netmail to anyone else goes through the uplink.
+  routes:
+    - via: 2:9999/1
+      to: ["*"]
+  areas:
+    - tag: FIDOTEST
+      links: [2:9999/1, 2:9999/998, 2:9999/999.1]
+    - tag: MY.LOCAL.ECHO
+      description: An area of this node
+      links: [2:9999/999.1]
+
+# moread's own settings. It takes the base, the nodelist index, your name,
+# your address, the poke flag and momail's token from the sections above.
+reader:
+  # Docker: listen on the container's network; the compose file publishes
+  # it on 127.0.0.1 only.
+  listen: 0.0.0.0:8090
+  origin: Your Station, Your City
+  # Docker: the mailer is the "momail" service, not 127.0.0.1.
+  mailer:
+    url: http://momail:8080
