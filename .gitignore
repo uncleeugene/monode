@@ -2,3 +2,4 @@
 /config/*
 !/config/.gitkeep
 /data/
+todo.txt
