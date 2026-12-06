@@ -1,0 +1,92 @@
+# TODO: monode
+
+What to try on the live node, then open ends, then what is done. Each
+program keeps its own TODO.
+
+## Try on the node
+
+The node rebuilt from monode: momail 0.8.2-alpha, motoss 0.4.1, moread
+0.6.2. Nothing here was tried outside tests.
+
+Live tests that reach the network post only to 85.talks and send netmail
+only to 2:5083/85; point 2:5083/85.100 is for testing. Scratch configs
+otherwise get made-up hosts and passwords.
+
+- **The base upgrade (motoss):** the first container to open it adds the
+  two indexes of format 1.1 (a second or two on 840 MB). Then delete a
+  few hundred messages in moread: should take well under a second. If one
+  transaction per message is still slow, add a batch delete to motoss.
+- **Tor and I2P (momail, the `tor` and `i2pd` containers):** a call to a
+  `.onion` link, being called at your own `.onion` (`data/tor` must be
+  `chmod 700`), the same for I2P. The README's I2P address command
+  assumes i2pd's console page `?page=i2p_tunnels` (unconfirmed).
+- **TLS (momail):** `tls_port: 24553`, then a call from another TLS
+  mailer (BinkIT, Mystic, NetBBS) and to one (`tls: pinned`). A plain
+  session with a live binkd, to see it ignore `BINKPS:24553` (its source
+  says it does).
+- **`analyze_logs.py` (momail):** whatever runs it (the "Mailer
+  statistics" posts?) must be given `sessions.jsonl`; `session.log` gets
+  no new sessions since momail 0.6.2-alpha (and is gone from
+  `~/fido/momail/config.yaml`, kept as `config.yaml.bak`). The old
+  `session.log` can then be deleted.
+
+## Open
+
+- **For avocado:** a third container when avocado reaches 0.2 (avocado's
+  TODO).
+
+## Done
+
+### BinkP over TLS, Tor and I2P
+
+- Port 24553 published for momail's `tls_port`; `node.reference.yaml`
+  and the README document `tls_port`, `tls_announce_port`, the links'
+  `tls` and Forget TLS. Builds momail 0.8.2-alpha.
+- `tor` and `i2pd` containers as compose profiles sharing momail's
+  network (SOCKS on 127.0.0.1; hidden service / server tunnel forwarding
+  24554 to momail); README section "Tor and I2P".
+
+### The Docker setup in its own project
+
+github.com/uncleeugene/monode: the compose file and `momail.Dockerfile`
+(moved from motoss's `docker/`), `node.reference.yaml` (moved from
+motoss), and new `examples/node.yaml` (uplink, downlink, point) and
+`examples/point.yaml` (one boss, polled hourly with `action: "poll ..."`,
+routes through it, `autocreate`), with made-up addresses and passwords.
+`config/` holds the real `node.yaml` and is ignored by git. Its tests load
+the examples and the reference with motoss and check the reference names
+every motoss setting. motoss, momail and moread link there.
+
+### Node suite: momail + motoss + moread
+
+Released in motoss 0.4.0, momail 0.5.0-alpha and moread 0.4.0.
+
+- **Talking to each other.** motoss `--json` reports each run; momail runs
+  the tosser as one job (after sessions that brought files, semaphores,
+  tasks, the API action `toss`; requests during a run fold into one more)
+  and announces sessions and tosses on `GET /api/stream`; moread, with
+  `mailer: {url, token}`, asks momail to toss and shows what it does
+  (status bar, Mailer dialog). New mail needs nothing: moread watches the
+  shared SQLite base (`PRAGMA data_version`).
+- **One configuration, found without `-c`.** `node.yaml`
+  (motoss `docs/node-config-spec.md`; examples in monode): `node`,
+  `paths` and `links` shared, a section per program; looked up through
+  `$<PROGRAM>_CONFIG`, `$FTN_CONFIG`, the program's own file,
+  `~/.config/ftn/node.yaml`, `/etc/ftn/node.yaml`. `motoss node-config`
+  writes it from a node's files so that every program reads exactly what
+  it read before.
+
+Decisions:
+
+- motoss stays a separate program, not part of momail: it works just as
+  well on its own and stays usable with other mailers. momail runs it and
+  reads its report.
+- HTTP with a token between the programs. Not used: message brokers (one
+  more service on a hobby node), gRPC (heavy, not for browsers), Unix
+  sockets (awkward across containers), requests through the SQLite base
+  (momail would depend on the base format).
+- `paths.outbound` is the root (momail's meaning; motoss uses its
+  `outbound` folder). `temp_inbound` is never shared: the programs mean
+  different things by it. The link `password` is shared, with
+  `mailer.password` / `tosser.password` to set them apart.
+- Semaphores stay, for nodes that run only the mailer or only the reader.
