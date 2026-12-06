@@ -34,7 +34,12 @@ services:
       - MOMAIL_API_LISTEN=0.0.0.0
 
   moread:
-    build: https://github.com/uncleeugene/moread.git#v0.6.0
+    build:
+      context: https://github.com/uncleeugene/moread.git#v0.6.0
+      args:
+        # The version moread reports (its page, its log): keep it with the
+        # tag above.
+        VERSION: "0.6.0"
     image: moread:0.6.0
     container_name: moread
     restart: unless-stopped

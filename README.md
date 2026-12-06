@@ -122,7 +122,10 @@ does not stop the other.
   Later runs only index new mail.
 - **Time zone:** `TZ` in `docker-compose.yaml`.
 - **Versions:** `MOMAIL_VERSION` and `MOTOSS_VERSION` in
-  `momail.Dockerfile`, and the tag in moread's `build:` line.
+  `momail.Dockerfile`, and moread's tag and `VERSION` in its `build:`
+  section of `docker-compose.yaml`.
+- **A shell** in the mailer's container: `docker compose exec momail bash`.
+  Jobs and tasks can run bash scripts.
 
 ## Tests
 

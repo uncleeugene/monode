@@ -14,7 +14,9 @@ RUN git clone --depth 1 --branch "$MOTOSS_VERSION" https://github.com/uncleeugen
  && CGO_ENABLED=0 go build -trimpath -ldflags "-s -w" -o /out/motoss ./cmd/motoss
 
 FROM alpine:latest
-RUN apk --no-cache add ca-certificates tzdata && adduser -D -u 1000 ftn
+# bash: for jobs and tasks that run shell scripts, and for a shell in the
+# container (docker compose exec momail bash).
+RUN apk --no-cache add ca-certificates tzdata bash && adduser -D -u 1000 ftn
 COPY --from=build /out/momail /out/motoss /usr/local/bin/
 USER ftn
 WORKDIR /home/ftn
