@@ -37,8 +37,9 @@ Nothing at the moment.
 
 ## Done
 
-- avocado 0.3.1 (the modem's speaker in the browser terminal):
-  Dockerfile tag, image name and go.mod (2026-12-06).
+- avocado 0.3.2 (0.3.1: the modem's speaker in the browser terminal;
+  0.3.2: a caller is told when a system error ends the call): Dockerfile
+  tag, image name and go.mod (2026-12-07).
 
 ### The BBS container (2026-12-06)
 

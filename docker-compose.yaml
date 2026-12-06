@@ -116,7 +116,7 @@ services:
     build:
       context: .
       dockerfile: avocado.Dockerfile
-    image: avocado:0.3.1
+    image: avocado:0.3.2
     container_name: avocado
     restart: unless-stopped
     user: "1000:1000"

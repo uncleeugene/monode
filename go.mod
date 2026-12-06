@@ -3,7 +3,7 @@ module github.com/uncleeugene/monode
 go 1.25.6
 
 require (
-	github.com/uncleeugene/avocado v0.3.1
+	github.com/uncleeugene/avocado v0.3.2
 	github.com/uncleeugene/momail v0.8.3-alpha
 	github.com/uncleeugene/motoss v0.4.2
 	gopkg.in/yaml.v3 v3.0.1
