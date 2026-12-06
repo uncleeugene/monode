@@ -33,12 +33,20 @@ otherwise get made-up hosts and passwords.
 
 ## Open
 
-- **For avocado:** a third container when avocado reaches 0.2 (avocado's
-  TODO). The reference already has avocado 0.3's keys (2026-12-06):
-  writing (`origin`, `tearline`, `template`, `quote_margin`,
-  `private_level`, `mailer`, `poke`) and `telnet_proxy_protocol`.
+Nothing at the moment.
 
 ## Done
+
+### The BBS container (2026-12-06)
+
+- avocado 0.3.0 behind the `bbs` profile: `avocado.Dockerfile` builds its
+  tag; telnet on 23, the browser terminal on 127.0.0.1:8070; data
+  writable (it posts and raises the poke flag), config read-only.
+- Both examples have a `bbs` section (`data_dir` in the data folder,
+  `mailer.url` on the compose network); the README has "The BBS"; the
+  tests load the examples and the reference with avocado and check that
+  the reference has every avocado setting (`minutes_per_call` was
+  missing).
 
 ### BinkP over TLS, Tor and I2P
 

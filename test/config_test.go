@@ -81,7 +81,7 @@ func collectKeys(t reflect.Type, keys map[string]bool) {
 	}
 }
 
-// The compose file must at least be YAML with the two services.
+// The compose file must at least be YAML with the three services.
 func TestCompose(t *testing.T) {
 	data, err := os.ReadFile("../docker-compose.yaml")
 	if err != nil {
@@ -95,7 +95,7 @@ func TestCompose(t *testing.T) {
 	if err := yaml.Unmarshal(data, &c); err != nil {
 		t.Fatal(err)
 	}
-	if len(c.Services["momail"].Volumes) != 2 || len(c.Services["moread"].Volumes) != 2 {
+	if len(c.Services["momail"].Volumes) != 2 || len(c.Services["moread"].Volumes) != 2 || len(c.Services["avocado"].Volumes) != 2 {
 		t.Errorf("services: %+v", c.Services)
 	}
 }

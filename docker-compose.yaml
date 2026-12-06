@@ -1,6 +1,7 @@
 # A FidoNet node (or point) in two containers: momail (mailer, which runs
 # motoss, the tosser) and moread (reader), sharing one data folder and one
-# configuration, config/node.yaml. See README.md.
+# configuration, config/node.yaml; and, if you want one, a BBS (avocado).
+# See README.md.
 #
 #     cp examples/node.yaml config/node.yaml   # or examples/point.yaml; edit it
 #     mkdir -p data/{mail,nodelist,flags,outbound} data/inbound/{unprotected,partial,temp}
@@ -10,6 +11,10 @@
 #
 # Tor and I2P (optional): docker compose --profile tor --profile i2p up -d
 # (see README.md, "Tor and I2P").
+#
+# The BBS (optional): docker compose --profile bbs up -d --build, then
+# docker compose logs avocado for the sysop's setup code (see README.md,
+# "The BBS").
 
 services:
   momail:
@@ -101,3 +106,33 @@ services:
       - TZ=Asia/Almaty
       # moread's image looks for /config/moread.yaml: point it here.
       - MOREAD_CONFIG=/etc/ftn/node.yaml
+
+  # Optional: avocado, the BBS: telnet and a browser terminal, on the same
+  # message base. Start it with: docker compose --profile bbs up -d --build
+  # Its settings are the bbs section of node.yaml; its users go in
+  # bbs.data_dir (data/bbs in the examples).
+  avocado:
+    profiles: ["bbs"]
+    build:
+      context: .
+      dockerfile: avocado.Dockerfile
+    image: avocado:0.3.0
+    container_name: avocado
+    restart: unless-stopped
+    user: "1000:1000"
+    depends_on:
+      - momail
+    ports:
+      # Telnet, open to the network on the usual port. Behind a proxy
+      # elsewhere, see bbs.telnet_proxy_protocol and trusted_proxies.
+      - "23:2323"
+      # The browser terminal, this machine only: put a reverse proxy with
+      # HTTPS in front to reach it from elsewhere.
+      - "127.0.0.1:8070:8070"
+    volumes:
+      # Writable: avocado posts into the message base and raises the poke
+      # flag.
+      - ./data:/home/ftn/data
+      - ./config:/etc/ftn:ro
+    environment:
+      - TZ=Asia/Almaty

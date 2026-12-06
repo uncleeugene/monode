@@ -87,3 +87,24 @@ reader:
   origin: Your Point, Your City
   mailer:
     url: http://momail:8080
+
+# avocado's settings, for the BBS container (docker compose --profile bbs).
+# It takes the name, sysop, location, addresses, message base, momail's
+# token and the poke flag from the sections above; see node.reference.yaml
+# for the rest.
+bbs:
+  # Docker: its users and calls go here, in the data folder (the config
+  # folder is read-only for it).
+  data_dir: /home/ftn/data/bbs
+  # Docker: the mailer is the "momail" service, not 127.0.0.1.
+  mailer:
+    url: http://momail:8080
+  areas:
+    - name: Local
+      areas: [LOCAL.*]
+      read: 10
+      write: 10
+    - name: FidoNet echoes
+      areas: ["*"]
+      read: 10
+      write: 20
