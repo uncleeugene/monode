@@ -1,6 +1,9 @@
 package test
 
 import (
+	"os"
+	"path/filepath"
+	"strings"
 	"testing"
 
 	momail "github.com/uncleeugene/momail/config"
@@ -25,5 +28,29 @@ func TestMomailLoads(t *testing.T) {
 		if cfg.ParsedAddress.String() != c.address || len(cfg.Links) != c.links {
 			t.Errorf("%s as momail reads it: %s, %d links", c.path, cfg.ParsedAddress, len(cfg.Links))
 		}
+	}
+}
+
+// The Tor and I2P settings of the README and the reference: momail takes
+// them from the mailer section and a link's mailer block.
+func TestMomailTorI2P(t *testing.T) {
+	data, err := os.ReadFile("../examples/node.yaml")
+	if err != nil {
+		t.Fatal(err)
+	}
+	body := strings.Replace(string(data), "\nmailer:\n", "\nmailer:\n  tor_proxy: 127.0.0.1:9050\n  i2p_proxy: 127.0.0.1:4447\n  proxy_dial_timeout: 90\n", 1)
+	if body == string(data) {
+		t.Fatal("no mailer section in examples/node.yaml")
+	}
+	p := filepath.Join(t.TempDir(), "node.yaml")
+	if err := os.WriteFile(p, []byte(body), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	cfg, err := momail.Load(p)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if cfg.TorProxy != "127.0.0.1:9050" || cfg.I2PProxy != "127.0.0.1:4447" || cfg.ProxyDialTimeout != 90 {
+		t.Errorf("proxies: %q %q %d", cfg.TorProxy, cfg.I2PProxy, cfg.ProxyDialTimeout)
 	}
 }
