@@ -37,6 +37,9 @@ Nothing at the moment.
 
 ## Done
 
+- avocado 0.3.1 (the modem's speaker in the browser terminal):
+  Dockerfile tag, image name and go.mod (2026-12-06).
+
 ### The BBS container (2026-12-06)
 
 - avocado 0.3.0 behind the `bbs` profile: `avocado.Dockerfile` builds its
