@@ -79,12 +79,12 @@ services:
 
   moread:
     build:
-      context: https://github.com/uncleeugene/moread.git#v0.6.2
+      context: https://github.com/uncleeugene/moread.git#v0.6.3
       args:
         # The version moread reports (its page, its log): keep it with the
         # tag above.
-        VERSION: "0.6.2"
-    image: moread:0.6.2
+        VERSION: "0.6.3"
+    image: moread:0.6.3
     container_name: moread
     restart: unless-stopped
     user: "1000:1000"

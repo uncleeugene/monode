@@ -6,7 +6,7 @@ program keeps its own TODO.
 ## Try on the node
 
 The node rebuilt from monode: momail 0.8.2-alpha, motoss 0.4.1, moread
-0.6.2. Nothing here was tried outside tests.
+0.6.3 (its shared packages now come from ftnkit 0.1.0). Nothing here was tried outside tests.
 
 Live tests that reach the network post only to 85.talks and send netmail
 only to 2:5083/85; point 2:5083/85.100 is for testing. Scratch configs
