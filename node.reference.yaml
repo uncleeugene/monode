@@ -915,17 +915,35 @@ reader:
 #   bbs — avocado's own settings                                    (avocado)
 # -----------------------------------------------------------------------------
 # avocado, the suite's BBS, in development: callers reach it by telnet and in
-# a browser. It reads this section from its 0.2 on; until then it has its own
-# avocado.yaml with the same keys, and this project does not run it yet. The
-# other programs accept the section and leave it alone (node configuration
-# 1.1). Name, sysop, location and address are filled in from node.
+# a browser, and read the node's echomail and netmail. It reads this section
+# from its 0.2 on (alone, the same keys go in its own avocado.yaml); this
+# project does not run it yet. The other programs accept the section and
+# leave it alone (node configuration 1.1).
 bbs:
   # The BBS's name, if not the node's. Default: node.name.
   # name: Jazz Station BBS
+
+  # Filled in:
+  # sysop: Eugene Erokhin                                   # node.sysop: log in with it the first time,
+  #                                                         # with the setup code from avocado's log
+  # location: Almaty, Kazakhstan                            # node.location
+  # address: 2:5083/85                                      # node.addresses[0]
+  # addresses: [2:5083/85, 2:5020/9999]                    # node.addresses: netmail to the callers'
+  #                                                         # names at any of them is their mail
+  # message_base: /home/ftn/mail/msgbase.sqlite             # paths.message_base
+
+  # --- Connections ---------------------------------------------------------------
   # Where callers come in; "off" turns one off. Defaults: :2323 and :8070.
   # In Docker the telnet port is published as 23.
   telnet_listen: ":2323"
   web_listen: ":8070"
+  # Other origins the browser terminal may be opened from, behind a reverse
+  # proxy with another name. The page's own origin always works.
+  # web_origins: ["https://bbs.example.org"]
+  # Proxies whose X-Forwarded-For names the caller. Default: this machine.
+  # trusted_proxies: [127.0.0.1, "::1"]
+
+  # --- avocado's own files and looks -------------------------------------------------
   # users.sqlite (users and calls). Default: data, next to this file.
   data_dir: /home/ftn/data/bbs
   # Your own screens, menus and texts, over the built-in ones. Default: none.
@@ -933,6 +951,27 @@ bbs:
   # The language and the charset callers are offered first. Defaults: en, CP437.
   language: en
   charset: CP437
+
+  # --- Messages --------------------------------------------------------------------
+  # The charset of messages and areas that do not say theirs. Default: CP866.
+  message_charset: CP866
+  # Area groups, in the order callers see them: tags with * and ? wildcards,
+  # any case; an area is in the first group that lists it, and areas no group
+  # lists are not shown. Netmail is each caller's mailbox, never an area; bad
+  # and dupe areas are never shown. read and write are the levels needed
+  # (writing comes in avocado 0.3). Default: one group with every area, read
+  # at new_user_level, written at validated_level.
+  areas:
+    - name: Local
+      areas: [LOCAL.*]
+      read: 10
+      write: 10
+    - name: FidoNet echoes
+      areas: ["*"]
+      read: 10
+      write: 20
+
+  # --- Callers ----------------------------------------------------------------------
   # Callers at once, and from one address. Defaults: 8, 2.
   max_nodes: 8
   per_address: 2
@@ -950,3 +989,7 @@ bbs:
     10: { minutes_per_day: 60 }
     20: { minutes_per_day: 120 }
     100: {}
+  # Names that may not sign up or log in (* and ? wildcards, any case), and
+  # addresses or ranges that may not connect. Default: none.
+  # banned_names: ["*bot*", sysop]
+  # banned_addresses: [192.0.2.0/24]
