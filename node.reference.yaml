@@ -828,6 +828,18 @@ reader:
   #   url: http://momail:8080
   #   token: change-me
 
+  # What the ⇅ Toss button (Shift+S) does: its label and steps, in order,
+  # stopping at the first that fails. Steps: toss (the tosser job, or the
+  # poke flag), run JOB (one of mailer.jobs), call ADDRESS, poll ADDRESS
+  # [crash|normal|direct|hold] (queue a poll; default crash), scan (look at
+  # the outbound now). All but toss need momail's API. moread's Mailer
+  # dialog (Shift+M) can change it too; that is kept in moread's data
+  # folder and wins until reset there. Logging out and poke_on_save always
+  # just toss. Default: label "⇅ Toss", do [toss].
+  # toss_button:
+  #   label: "⇅ Toss & poll"
+  #   do: [toss, "poll 2:9999/1"]
+
   # --- Flags ---------------------------------------------------------------------
   flags:
     # Filled in: <paths.flags>/moread.poke. Raised when you log out, press
