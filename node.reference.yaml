@@ -959,17 +959,25 @@ bbs:
   # any case; an area is in the first group that lists it, and areas no group
   # lists are not shown. Netmail is each caller's mailbox, never an area; bad
   # and dupe areas are never shown. read and write are the levels needed
-  # (writing comes in avocado 0.3). Default: one group with every area, read
-  # at new_user_level, written at validated_level.
+  # (writing comes in avocado 0.3); flags are letters a caller needs besides
+  # to see the group at all, write_flags besides to write. The sysop gives
+  # flags in avocado's sysop menu, and passes every check. Default: one group
+  # with every area, read at new_user_level, written at validated_level.
   areas:
     - name: Local
       areas: [LOCAL.*]
       read: 10
       write: 10
+    - name: Friends only
+      areas: [PRIVATE.*]
+      read: 20
+      write: 20
+      flags: P
     - name: FidoNet echoes
       areas: ["*"]
-      read: 10
+      read: 20
       write: 20
+      write_flags: F          # only those given F may post to FidoNet
 
   # --- Callers ----------------------------------------------------------------------
   # Callers at once, and from one address. Defaults: 8, 2.
