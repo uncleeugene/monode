@@ -2,12 +2,13 @@
 #   node.reference.yaml
 #   Every setting of a FidoNet node, in one file, explained
 #
-#   momail (mailer)  ·  motoss (tosser)  ·  moread (reader)
+#   momail (mailer)  ·  motoss (tosser)  ·  moread (reader)  ·  avocado (bbs)
 # =============================================================================
 #
-# This is the reference: every setting the three programs know, with what it
-# does and its default. It is also a working configuration: all three load
-# it as it is (this project's test makes sure of that for motoss).
+# This is the reference: every setting the three programs know, and
+# avocado's, with what it does and its default. It is also a working
+# configuration: all three load it as it is (this project's test makes sure
+# of that for motoss and momail).
 #
 # For a short start, see examples/node.yaml (a node) and examples/point.yaml
 # (a point). To write yours from the files a node has today, use
@@ -42,6 +43,9 @@
 #   mailer           momail
 #   tosser           motoss
 #   reader           moread (and it takes api_port and api_token from mailer)
+#   bbs              avocado, the BBS (from its 0.2; the others accept the
+#                    section from momail 0.8.3-alpha, motoss 0.4.2 and
+#                    moread 0.6.4, and refuse it before)
 #
 # Each program checks its own parts strictly (a typo is an error) and ignores
 # the others.
@@ -905,3 +909,44 @@ reader:
   # A command run after each saved message, when motoss runs in moread's own
   # container. Not needed with momail. Default: none.
   # scan_command: [motoss, -c, /etc/ftn/node.yaml, scan]
+
+
+# -----------------------------------------------------------------------------
+#   bbs — avocado's own settings                                    (avocado)
+# -----------------------------------------------------------------------------
+# avocado, the suite's BBS, in development: callers reach it by telnet and in
+# a browser. It reads this section from its 0.2 on; until then it has its own
+# avocado.yaml with the same keys, and this project does not run it yet. The
+# other programs accept the section and leave it alone (node configuration
+# 1.1). Name, sysop, location and address are filled in from node.
+bbs:
+  # The BBS's name, if not the node's. Default: node.name.
+  # name: Jazz Station BBS
+  # Where callers come in; "off" turns one off. Defaults: :2323 and :8070.
+  # In Docker the telnet port is published as 23.
+  telnet_listen: ":2323"
+  web_listen: ":8070"
+  # users.sqlite (users and calls). Default: data, next to this file.
+  data_dir: /home/ftn/data/bbs
+  # Your own screens, menus and texts, over the built-in ones. Default: none.
+  # theme: /home/ftn/bbs-theme
+  # The language and the charset callers are offered first. Defaults: en, CP437.
+  language: en
+  charset: CP437
+  # Callers at once, and from one address. Defaults: 8, 2.
+  max_nodes: 8
+  per_address: 2
+  # Minutes without a key before the call ends. Default: 5.
+  idle_minutes: 5
+  # Ask for first and last names instead of handles. Default: false.
+  real_names: false
+  # sysop: new callers wait at new_user_level until you raise them; none:
+  # they get validated_level at once. Defaults: sysop, 10, 20.
+  validate: sysop
+  new_user_level: 10
+  validated_level: 20
+  # Minutes per day and per call by level; {} is unlimited.
+  levels:
+    10: { minutes_per_day: 60 }
+    20: { minutes_per_day: 120 }
+    100: {}

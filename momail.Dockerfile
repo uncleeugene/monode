@@ -4,8 +4,8 @@
 
 FROM golang:1.25-alpine AS build
 RUN apk add --no-cache git
-ARG MOMAIL_VERSION=v0.8.2-alpha
-ARG MOTOSS_VERSION=v0.4.1
+ARG MOMAIL_VERSION=v0.8.3-alpha
+ARG MOTOSS_VERSION=v0.4.2
 RUN git clone --depth 1 --branch "$MOMAIL_VERSION" https://github.com/uncleeugene/momail.git /src/momail \
  && cd /src/momail \
  && CGO_ENABLED=0 go build -trimpath -ldflags "-s -w" -o /out/momail .
