@@ -34,8 +34,8 @@ services:
       - MOMAIL_API_LISTEN=0.0.0.0
 
   moread:
-    build: https://github.com/uncleeugene/moread.git#v0.5.0
-    image: moread:0.5.0
+    build: https://github.com/uncleeugene/moread.git#v0.6.0
+    image: moread:0.6.0
     container_name: moread
     restart: unless-stopped
     user: "1000:1000"
