@@ -266,6 +266,14 @@ paths:
 #   lookup_method  How to find the link when "host" is not set: dns or
 #                  nodelist (tried first, the other after). Default:
 #                  mailer.lookup_method.
+#   tls            TLS for calls to it (BinkP over TLS, see mailer.tls_port):
+#                  pinned (its certificate is kept on the first call and
+#                  must not change), verified (checked against certificate
+#                  authorities and the host name), off, or auto. Default:
+#                  auto, plain until the link announces TLS in a session
+#                  checked by password, pinned from then on.
+#   tls_port       Its TLS port. Default: the one it announced, or 24553.
+#                  "host" stays its plain address.
 #   proxy          How calls to it go: tor (through mailer.tor_proxy), i2p
 #                  (through mailer.i2p_proxy), none (directly), or a SOCKS5
 #                  proxy's host:port. Default: Tor for a .onion host, I2P
@@ -419,6 +427,23 @@ mailer:
   rescan_period: 60
   # Give up connecting after this many seconds. Default: 20.
   dial_timeout: 20
+
+  # --- BinkP over TLS ---------------------------------------------------------
+  # Answer BinkP over TLS ("binkps": TLS from the first byte, as BinkIT,
+  # Mystic and NetBBS do) on this port too; 24553 by convention. momail
+  # says so in every session (other mailers ignore it), and a momail that
+  # calls you then calls over TLS only, pinning your certificate. Publish
+  # the port in docker-compose.yaml. Default: 0, no TLS.
+  # tls_port: 24553
+  # The certificate and key (PEM). When neither file exists, momail makes a
+  # self-signed pair there. Default: momail-tls.crt and .key next to
+  # log_file.
+  # tls_cert: /home/ftn/data/logs/momail-tls.crt
+  # tls_key: /home/ftn/data/logs/momail-tls.key
+  # The links' TLS: ports they announced and pinned certificates. To accept
+  # a link's new certificate, remove its pin from this file. Default:
+  # momail-tls.json next to log_file.
+  # tls_state: /home/ftn/data/logs/momail-tls.json
 
   # --- Tor and I2P -------------------------------------------------------------
   # Calls to .onion hosts go through Tor's SOCKS port, calls to .i2p hosts

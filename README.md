@@ -105,6 +105,16 @@ does not stop the other.
 - Nobody calls a point, so the BinkP port need not be published: remove
   `24554:24554` from `docker-compose.yaml`.
 
+## BinkP over TLS
+
+Set `tls_port: 24553` in the `mailer` section and momail answers BinkP
+over TLS there too (the compose file publishes the port). It makes a
+self-signed certificate in `data/logs` unless you give one (`tls_cert`,
+`tls_key`). Other momails that call you learn this in the session and call
+over TLS from then on; for other mailers, give your links port 24553 for
+TLS. To call a link over TLS, set `tls: pinned` (or `verified` for a
+certificate from a certificate authority) in its `mailer` block.
+
 ## Tor and I2P
 
 momail can call links at `.onion` and `.i2p` addresses, and be called at
