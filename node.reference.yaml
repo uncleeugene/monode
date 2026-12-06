@@ -435,13 +435,20 @@ mailer:
   # calls you then calls over TLS only, pinning your certificate. Publish
   # the port in docker-compose.yaml. Default: 0, no TLS.
   # tls_port: 24553
+  # The TLS port announced, when others reach tls_port at another number:
+  # the compose file publishing it as "443:24553", say, or a router
+  # forwarding a port to it. -1 announces nothing: momail still answers
+  # TLS, but other momails call you plain unless told otherwise. Default:
+  # tls_port.
+  # tls_announce_port: 443
   # The certificate and key (PEM). When neither file exists, momail makes a
   # self-signed pair there. Default: momail-tls.crt and .key next to
   # log_file.
   # tls_cert: /home/ftn/data/logs/momail-tls.crt
   # tls_key: /home/ftn/data/logs/momail-tls.key
   # The links' TLS: ports they announced and pinned certificates. To accept
-  # a link's new certificate, remove its pin from this file. Default:
+  # a link's new certificate, press Forget TLS on the Links tab of momail's
+  # dashboard (or remove its entry from this file). Default:
   # momail-tls.json next to log_file.
   # tls_state: /home/ftn/data/logs/momail-tls.json
 

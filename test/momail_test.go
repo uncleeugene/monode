@@ -38,7 +38,7 @@ func TestMomailTorI2P(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	body := strings.Replace(string(data), "\nmailer:\n", "\nmailer:\n  tor_proxy: 127.0.0.1:9050\n  i2p_proxy: 127.0.0.1:4447\n  proxy_dial_timeout: 90\n  tls_port: 24553\n", 1)
+	body := strings.Replace(string(data), "\nmailer:\n", "\nmailer:\n  tor_proxy: 127.0.0.1:9050\n  i2p_proxy: 127.0.0.1:4447\n  proxy_dial_timeout: 90\n  tls_port: 24553\n  tls_announce_port: 443\n", 1)
 	if body == string(data) {
 		t.Fatal("no mailer section in examples/node.yaml")
 	}
@@ -50,7 +50,7 @@ func TestMomailTorI2P(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if cfg.TorProxy != "127.0.0.1:9050" || cfg.I2PProxy != "127.0.0.1:4447" || cfg.ProxyDialTimeout != 90 || cfg.TLSPort != 24553 {
+	if cfg.TorProxy != "127.0.0.1:9050" || cfg.I2PProxy != "127.0.0.1:4447" || cfg.ProxyDialTimeout != 90 || cfg.TLSPort != 24553 || cfg.TLSAnnouncePort != 443 {
 		t.Errorf("proxies and TLS: %q %q %d %d", cfg.TorProxy, cfg.I2PProxy, cfg.ProxyDialTimeout, cfg.TLSPort)
 	}
 }

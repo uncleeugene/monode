@@ -112,7 +112,10 @@ over TLS there too (the compose file publishes the port). It makes a
 self-signed certificate in `data/logs` unless you give one (`tls_cert`,
 `tls_key`). Other momails that call you learn this in the session and call
 over TLS from then on; for other mailers, give your links port 24553 for
-TLS. To call a link over TLS, set `tls: pinned` (or `verified` for a
+TLS. If you publish it at another number (`443:24553`, say), set
+`tls_announce_port` to that number, so other momails learn the right port.
+A link with a new certificate is accepted again with **Forget TLS** on the
+Links tab of momail's dashboard. To call a link over TLS, set `tls: pinned` (or `verified` for a
 certificate from a certificate authority) in its `mailer` block.
 
 ## Tor and I2P
