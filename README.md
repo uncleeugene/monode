@@ -32,6 +32,8 @@ All three read the same `node.yaml`. Its format is described in motoss's
 |---|---|
 | [`docker-compose.yaml`](docker-compose.yaml) | the two services, their ports and folders |
 | [`momail.Dockerfile`](momail.Dockerfile) | momail with motoss in one image (momail runs the tosser, so it lives in the mailer's container) |
+| [`tor.Dockerfile`](tor.Dockerfile), [`tor/torrc`](tor/torrc) | optional: Tor for momail (calls to .onion hosts, a hidden service for yours) |
+| [`i2pd.Dockerfile`](i2pd.Dockerfile), [`i2pd/tunnels.conf`](i2pd/tunnels.conf) | optional: i2pd for momail, the same for I2P |
 | [`node.reference.yaml`](node.reference.yaml) | every setting of the three programs, with what it does, its default, and how the programs work together |
 | [`examples/node.yaml`](examples/node.yaml) | a node: an uplink, a downlink, a point, a few areas |
 | [`examples/point.yaml`](examples/point.yaml) | a point: one boss, which it polls for mail |
@@ -102,6 +104,50 @@ does not stop the other.
   created by themselves (`autocreate`).
 - Nobody calls a point, so the BinkP port need not be published: remove
   `24554:24554` from `docker-compose.yaml`.
+
+## Tor and I2P
+
+momail can call links at `.onion` and `.i2p` addresses, and be called at
+addresses of its own there. Two optional containers do the network part;
+each shares momail's network, so they talk over 127.0.0.1.
+
+1. Create their folders, owned by the containers' user, and private (Tor
+   refuses a key folder others can read):
+
+   ```
+   mkdir -p data/tor data/i2pd
+   chmod 700 data/tor data/i2pd
+   sudo chown 1000:1000 data/tor data/i2pd
+   ```
+
+2. Tell momail where they are, in the `mailer` section of `node.yaml`:
+
+   ```yaml
+   mailer:
+     tor_proxy: 127.0.0.1:9050
+     i2p_proxy: 127.0.0.1:4447
+   ```
+
+   A link whose `host` ends in `.onion` or `.i2p` is then called through
+   the right one; `proxy: tor` in a link's `mailer` block sends any link
+   through Tor.
+
+3. Start them with the rest:
+
+   ```
+   docker compose --profile tor --profile i2p up -d --build
+   ```
+
+4. Your addresses, to give to your links:
+   - Tor: `cat data/tor/binkp/hostname`
+   - I2P: `docker compose exec i2pd wget -qO- 'http://127.0.0.1:7070/?page=i2p_tunnels' | grep -o '[a-z2-7]*\.b32\.i2p'`
+
+   Both forward port 24554 to momail. They keep their keys in `data/tor`
+   and `data/i2pd`: back them up, or your addresses change.
+
+Recreating momail's container (a new image, say) cuts the two off its
+network: recreate them too (`docker compose --profile tor --profile i2p
+up -d`).
 
 ## Notes
 
