@@ -1,0 +1,11 @@
+# Tor for momail (see tor.Dockerfile and docker-compose.yaml).
+DataDirectory /var/lib/tor
+Log notice stdout
+
+# For momail's calls to .onion hosts (mailer.tor_proxy: 127.0.0.1:9050).
+SocksPort 127.0.0.1:9050
+
+# Calls to your .onion address on port 24554 go to momail. The address is
+# in data/tor/binkp/hostname once Tor has started.
+HiddenServiceDir /var/lib/tor/binkp
+HiddenServicePort 24554 127.0.0.1:24554

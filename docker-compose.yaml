@@ -7,6 +7,9 @@
 #     sudo chown -R 1000:1000 data config && chmod 600 config/node.yaml
 #     docker compose up -d --build
 #     docker compose logs moread     # the setup code for the first login
+#
+# Tor and I2P (optional): docker compose --profile tor --profile i2p up -d
+# (see README.md, "Tor and I2P").
 
 services:
   momail:
@@ -32,6 +35,44 @@ services:
     environment:
       - TZ=Asia/Almaty
       - MOMAIL_API_LISTEN=0.0.0.0
+
+  # Optional: Tor, for calls to .onion hosts and a hidden service for
+  # yours. Start it with: docker compose --profile tor up -d --build
+  # It shares momail's network, so momail reaches it at 127.0.0.1:9050
+  # (mailer.tor_proxy) and it reaches momail at 127.0.0.1:24554. Your
+  # .onion address: data/tor/binkp/hostname.
+  tor:
+    profiles: ["tor"]
+    build:
+      context: .
+      dockerfile: tor.Dockerfile
+    image: momail-tor:latest
+    container_name: momail-tor
+    restart: unless-stopped
+    user: "1000:1000"
+    network_mode: "service:momail"
+    depends_on:
+      - momail
+    volumes:
+      - ./data/tor:/var/lib/tor
+
+  # Optional: I2P (i2pd), the same for .i2p hosts: docker compose --profile
+  # i2p up -d --build. momail reaches its SOCKS proxy at 127.0.0.1:4447
+  # (mailer.i2p_proxy).
+  i2pd:
+    profiles: ["i2p"]
+    build:
+      context: .
+      dockerfile: i2pd.Dockerfile
+    image: momail-i2pd:latest
+    container_name: momail-i2pd
+    restart: unless-stopped
+    user: "1000:1000"
+    network_mode: "service:momail"
+    depends_on:
+      - momail
+    volumes:
+      - ./data/i2pd:/var/lib/i2pd
 
   moread:
     build:

@@ -266,6 +266,10 @@ paths:
 #   lookup_method  How to find the link when "host" is not set: dns or
 #                  nodelist (tried first, the other after). Default:
 #                  mailer.lookup_method.
+#   proxy          How calls to it go: tor (through mailer.tor_proxy), i2p
+#                  (through mailer.i2p_proxy), none (directly), or a SOCKS5
+#                  proxy's host:port. Default: Tor for a .onion host, I2P
+#                  for a .i2p host, directly for the rest.
 #
 # motoss's keys in "tosser:":
 #   password          The packet password, when it differs from the shared one.
@@ -415,6 +419,19 @@ mailer:
   rescan_period: 60
   # Give up connecting after this many seconds. Default: 20.
   dial_timeout: 20
+
+  # --- Tor and I2P -------------------------------------------------------------
+  # Calls to .onion hosts go through Tor's SOCKS port, calls to .i2p hosts
+  # through i2pd's SOCKS proxy, and a link's "proxy" sends any link through
+  # one. The proxy looks the name up; momail never does. To be called over
+  # Tor or I2P, a hidden service (or an i2pd server tunnel) forwards to
+  # momail's port: docker-compose.yaml has both, as the "tor" and "i2p"
+  # profiles, sharing momail's network (so 127.0.0.1 below). Default: none.
+  # tor_proxy: 127.0.0.1:9050
+  # i2p_proxy: 127.0.0.1:4447
+  # Give up a call through a proxy after this many seconds (building a path
+  # takes a while). Default: 120.
+  # proxy_dial_timeout: 120
   # After this many failed calls in a row, suspend calls to the system...
   # Default: 3.
   max_dial_attempts: 3
