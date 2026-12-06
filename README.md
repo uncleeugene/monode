@@ -1,13 +1,15 @@
 # monode
 
 A FidoNet node, or point, in Docker: the mailer, the tosser and the reader
-in two containers, with one configuration file for all three.
+in two containers, with one configuration file for all of them, and, if
+you want one, a BBS in a third.
 
 | Part | What it does |
 |---|---|
 | [momail](https://github.com/uncleeugene/momail) | the mailer: BinkP sessions with your links, the outbound queue, a web dashboard and an API. It runs the tosser. |
 | [motoss](https://github.com/uncleeugene/motoss) | the tosser: unpacks and tosses incoming mail into an SQLite message base, packs outgoing mail, areafix and filefix. |
 | [moread](https://github.com/uncleeugene/moread) | the reader: read and write echomail and netmail in a browser, in the spirit of GoldED. |
+| [avocado](https://github.com/uncleeugene/avocado) | the BBS (optional): callers by telnet or a browser terminal read and write your echoes and send each other private messages. |
 
 ![moread in its GoldED theme: areas, a threaded message list, a message with its quote](screenshots/moread-golded.png)
 
@@ -23,18 +25,19 @@ in two containers, with one configuration file for all three.
 
 (The node, people and traffic in the screenshots are made up.)
 
-All three read the same `node.yaml`. Its format is described in motoss's
+All of them read the same `node.yaml`. Its format is described in motoss's
 [node configuration spec](https://github.com/uncleeugene/motoss/blob/main/docs/node-config-spec.md).
 
 ## What is here
 
 | File | |
 |---|---|
-| [`docker-compose.yaml`](docker-compose.yaml) | the two services, their ports and folders |
+| [`docker-compose.yaml`](docker-compose.yaml) | the services, their ports and folders |
 | [`momail.Dockerfile`](momail.Dockerfile) | momail with motoss in one image (momail runs the tosser, so it lives in the mailer's container) |
+| [`avocado.Dockerfile`](avocado.Dockerfile) | optional: avocado, the BBS |
 | [`tor.Dockerfile`](tor.Dockerfile), [`tor/torrc`](tor/torrc) | optional: Tor for momail (calls to .onion hosts, a hidden service for yours) |
 | [`i2pd.Dockerfile`](i2pd.Dockerfile), [`i2pd/tunnels.conf`](i2pd/tunnels.conf) | optional: i2pd for momail, the same for I2P |
-| [`node.reference.yaml`](node.reference.yaml) | every setting of the three programs, with what it does, its default, and how the programs work together |
+| [`node.reference.yaml`](node.reference.yaml) | every setting of the four programs, with what it does, its default, and how the programs work together |
 | [`examples/node.yaml`](examples/node.yaml) | a node: an uplink, a downlink, a point, a few areas |
 | [`examples/point.yaml`](examples/point.yaml) | a point: one boss, which it polls for mail |
 | `config/` | where your `node.yaml` goes (ignored by git: it holds every password) |
@@ -162,6 +165,39 @@ Recreating momail's container (a new image, say) cuts the two off its
 network: recreate them too (`docker compose --profile tor --profile i2p
 up -d`).
 
+## The BBS
+
+avocado is optional, behind the `bbs` profile:
+
+```
+docker compose --profile bbs up -d --build
+docker compose logs avocado     # the setup code for the sysop's first call
+```
+
+Call it (`telnet localhost`, or http://localhost:8070 in a browser), log
+in with `node.sysop`'s name and give the setup code: that makes the
+sysop's account. `*` in the main menu is the sysop menu, where you
+validate new callers.
+
+Its settings are the `bbs` section of `node.yaml` (the examples have one;
+`node.reference.yaml` has them all). It takes the node's name, sysop,
+addresses, message base and the poke flag from the shared sections, and
+momail's API token from `mailer`. In Docker it needs two settings of its
+own, which the examples set:
+
+- `data_dir: /home/ftn/data/bbs`: its users and calls (the config folder
+  is read-only for it);
+- `mailer.url: http://momail:8080`: where it asks for a toss after callers
+  post.
+
+Telnet is published on port 23, open to the network; the browser terminal
+on 127.0.0.1:8070, for a reverse proxy with HTTPS in front. Behind a proxy
+on another machine, set `trusted_proxies` to the proxy's address as it
+arrives here, and `telnet_proxy_protocol: true` if the proxy sends the
+PROXY protocol (nginx's `stream` with `proxy_protocol on`); avocado's
+README has nginx examples. Without them every caller seems to come from
+the proxy, and they share one limit per address and one lock-out.
+
 ## Notes
 
 - **`config` is mounted as a folder**, writable for momail's container:
@@ -181,15 +217,17 @@ up -d`).
   Later runs only index new mail.
 - **Time zone:** `TZ` in `docker-compose.yaml`.
 - **Versions:** `MOMAIL_VERSION` and `MOTOSS_VERSION` in
-  `momail.Dockerfile`, and moread's tag and `VERSION` in its `build:`
-  section of `docker-compose.yaml`.
+  `momail.Dockerfile`, moread's tag and `VERSION` in its `build:`
+  section of `docker-compose.yaml`, and `AVOCADO_VERSION` in
+  `avocado.Dockerfile` (keep the `avocado` image's tag with it).
 - **A shell** in the mailer's container: `docker compose exec momail bash`.
   Jobs and tasks can run bash scripts.
 
 ## Tests
 
-`go test ./...` loads both examples and the reference with motoss and
-momail, and checks that the reference mentions every setting motoss has.
+`go test ./...` loads both examples and the reference with motoss, momail
+and avocado, and checks that the reference mentions every setting motoss
+and avocado have.
 The versions tested are the ones in `go.mod`.
 
 ## License

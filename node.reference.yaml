@@ -1024,10 +1024,11 @@ bbs:
   validate: sysop
   new_user_level: 10
   validated_level: 20
-  # Minutes per day and per call by level; {} is unlimited.
+  # Minutes per day and per call by level; {} is unlimited. A level not
+  # listed has the limits of the next lower one; the sysop has none.
   levels:
     10: { minutes_per_day: 60 }
-    20: { minutes_per_day: 120 }
+    20: { minutes_per_day: 120, minutes_per_call: 60 }
     100: {}
   # Names that may not sign up or log in (* and ? wildcards, any case), and
   # addresses or ranges that may not connect. Default: none.
