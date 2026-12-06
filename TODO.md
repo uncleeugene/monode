@@ -34,7 +34,9 @@ otherwise get made-up hosts and passwords.
 ## Open
 
 - **For avocado:** a third container when avocado reaches 0.2 (avocado's
-  TODO).
+  TODO). The reference already has avocado 0.3's keys (2026-12-06):
+  writing (`origin`, `tearline`, `template`, `quote_margin`,
+  `private_level`, `mailer`, `poke`) and `telnet_proxy_protocol`.
 
 ## Done
 

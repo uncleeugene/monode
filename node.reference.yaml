@@ -940,8 +940,17 @@ bbs:
   # Other origins the browser terminal may be opened from, behind a reverse
   # proxy with another name. The page's own origin always works.
   # web_origins: ["https://bbs.example.org"]
-  # Proxies whose X-Forwarded-For names the caller. Default: this machine.
+  # Proxies whose X-Forwarded-For (and PROXY header, below) names the
+  # caller: addresses or ranges, as connections arrive from them, not host
+  # names. Behind nginx on another machine over a VPN, that machine's VPN
+  # address. Default: this machine.
   # trusted_proxies: [127.0.0.1, "::1"]
+  # Telnet through a proxy that sends the PROXY protocol (nginx's stream
+  # module with proxy_protocol on, HAProxy's send-proxy): the caller's
+  # address comes from the header the trusted proxies send, so the limits
+  # per address, lock-outs and bans work. A trusted address that sends no
+  # header within a second is a caller of its own. Default: false.
+  # telnet_proxy_protocol: true
 
   # --- avocado's own files and looks -------------------------------------------------
   # users.sqlite (users and calls). Default: data, next to this file.
@@ -959,7 +968,7 @@ bbs:
   # any case; an area is in the first group that lists it, and areas no group
   # lists are not shown. Netmail is each caller's mailbox, never an area; bad
   # and dupe areas are never shown. read and write are the levels needed
-  # (writing comes in avocado 0.3); flags are letters a caller needs besides
+  # (motoss's read-only areas take no posts at all); flags are letters a caller needs besides
   # to see the group at all, write_flags besides to write. The sysop gives
   # flags in avocado's sysop menu, and passes every check. Default: one group
   # with every area, read at new_user_level, written at validated_level.
@@ -978,6 +987,29 @@ bbs:
       read: 20
       write: 20
       write_flags: F          # only those given F may post to FidoNet
+
+  # --- Writing ---------------------------------------------------------------------
+  # The origin line's text in echomail; the address is added. Default: the
+  # BBS's name.
+  # origin: Jazz Station BBS, Almaty
+  # The tearline's text. Default: "avocado <version>".
+  # tearline: avocado
+  # A GoldED-style template for new messages and replies. Default: built in.
+  # template: /home/ftn/bbs-template.tpl
+  # Quoted lines wrap to this width; 0 does not wrap. Default: 72.
+  # quote_margin: 72
+  # The level needed to write private messages to other callers (kept in
+  # the netmail area as received mail, so they never leave the node).
+  # Default: validated_level.
+  # private_level: 20
+  # After callers post, avocado asks for a toss (posts within 20 seconds
+  # make one): through momail's API, else with the poke flag momail
+  # watches. Filled in: mailer.url and token from mailer.api_port and
+  # api_token, poke from <paths.flags>/moread.poke. In Docker, give the
+  # mailer's service name; the token is kept.
+  # mailer:
+  #   url: http://momail:8080
+  # poke: /home/ftn/flags/moread.poke
 
   # --- Callers ----------------------------------------------------------------------
   # Callers at once, and from one address. Defaults: 8, 2.
