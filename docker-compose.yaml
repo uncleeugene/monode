@@ -24,6 +24,9 @@ services:
       # BinkP, open to the network, for the systems that call you. A point
       # is never called: it can leave this out.
       - "24554:24554"
+      # BinkP over TLS (mailer.tls_port: 24553); nothing answers here
+      # without it.
+      - "24553:24553"
       # The API stays on the compose network, for moread. To reach
       # momail's dashboard from this machine too:
       # - "127.0.0.1:8080:8080"
