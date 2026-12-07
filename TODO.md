@@ -37,6 +37,13 @@ Nothing at the moment.
 
 ## Done
 
+- avocado 0.4.0 (files: file areas, browser and ZModem downloads):
+  Dockerfile tag, image name and go.mod; the reference's bbs section has
+  `web_url`, the Files settings (`file_areas`, `file_groups`,
+  `files_charset`) and the download limits in `levels`; the compose file
+  shows a read-only volume for the sysop's own file folders; the README
+  says how files work in Docker (2026-12-07).
+
 - avocado 0.3.2 (0.3.1: the modem's speaker in the browser terminal;
   0.3.2: a caller is told when a system error ends the call): Dockerfile
   tag, image name and go.mod (2026-12-07).
