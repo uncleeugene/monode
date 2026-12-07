@@ -951,6 +951,10 @@ bbs:
   # per address, lock-outs and bans work. A trusted address that sends no
   # header within a second is a caller of its own. Default: false.
   # telnet_proxy_protocol: true
+  # The browser terminal's address as callers reach it: telnet callers may
+  # then download in a browser too, through a link that starts with it,
+  # besides ZModem. Default: none (ZModem only).
+  # web_url: https://bbs.example.org/
 
   # --- avocado's own files and looks -------------------------------------------------
   # users.sqlite (users and calls). Default: data, next to this file.
@@ -1011,6 +1015,31 @@ bbs:
   #   url: http://momail:8080
   # poke: /home/ftn/flags/moread.poke
 
+  # --- Files ------------------------------------------------------------------------
+  # File areas callers list and download from (F in the main menu; ZModem
+  # on telnet, an ordinary download in the browser). motoss's file echoes
+  # (tosser.file_areas, kept in tosser.paths.file_base; not passthrough
+  # ones) are file areas already; these are added, and one with an echo's
+  # tag replaces it. Descriptions come from each folder's files.bbs. In
+  # Docker a folder must be inside one of the avocado container's volumes:
+  # data is (see docker-compose.yaml for one of your own).
+  # file_areas:
+  #   - tag: 5083.BBS
+  #     description: Files of this BBS
+  #     path: /home/ftn/data/bbs-files
+  # File groups, as the area groups above: read is the level to see a group
+  # and list its files, download the level to download; flags and
+  # download_flags the letters needed besides. Default: one group with
+  # every file area, read at new_user_level, downloaded at validated_level.
+  # file_groups:
+  #   - name: FidoNet file echoes
+  #     areas: ["*"]
+  #     read: 10
+  #     download: 20
+  #     download_flags: D
+  # The charset of a files.bbs that is not UTF-8. Default: message_charset.
+  # files_charset: CP866
+
   # --- Callers ----------------------------------------------------------------------
   # Callers at once, and from one address. Defaults: 8, 2.
   max_nodes: 8
@@ -1024,11 +1053,12 @@ bbs:
   validate: sysop
   new_user_level: 10
   validated_level: 20
-  # Minutes per day and per call by level; {} is unlimited. A level not
-  # listed has the limits of the next lower one; the sysop has none.
+  # Minutes per day and per call, files and megabytes downloaded per day,
+  # by level; {} (or 0) is unlimited. A level not listed has the limits of
+  # the next lower one; the sysop has none.
   levels:
-    10: { minutes_per_day: 60 }
-    20: { minutes_per_day: 120, minutes_per_call: 60 }
+    10: { minutes_per_day: 60, downloads_per_day: 5 }
+    20: { minutes_per_day: 120, minutes_per_call: 60, download_mb_per_day: 200 }
     100: {}
   # Names that may not sign up or log in (* and ? wildcards, any case), and
   # addresses or ranges that may not connect. Default: none.

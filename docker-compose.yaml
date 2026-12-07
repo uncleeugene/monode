@@ -102,6 +102,9 @@ services:
     volumes:
       - ./data:/home/ftn/data
       - ./config:/etc/ftn:ro
+      # File echoes under data are in already. Folders of your own
+      # elsewhere (bbs.file_areas), read-only:
+      # - /srv/bbs-files:/home/ftn/bbs-files:ro
     environment:
       - TZ=Asia/Almaty
       # moread's image looks for /config/moread.yaml: point it here.
@@ -116,7 +119,7 @@ services:
     build:
       context: .
       dockerfile: avocado.Dockerfile
-    image: avocado:0.3.2
+    image: avocado:0.4.0
     container_name: avocado
     restart: unless-stopped
     user: "1000:1000"

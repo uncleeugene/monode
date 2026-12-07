@@ -198,6 +198,13 @@ PROXY protocol (nginx's `stream` with `proxy_protocol on`); avocado's
 README has nginx examples. Without them every caller seems to come from
 the proxy, and they share one limit per address and one lock-out.
 
+Files (F in the BBS's main menu): motoss's file echoes are file areas by
+themselves, and the container sees them, as the file base is under
+`data`. Folders of your own go in `bbs.file_areas`; one outside `data`
+needs a volume of its own in the compose file (read-only is enough).
+Telnet callers download by ZModem; set `bbs.web_url` to the browser
+terminal's public address to offer them a browser link as well.
+
 ## Notes
 
 - **`config` is mounted as a folder**, writable for momail's container:
