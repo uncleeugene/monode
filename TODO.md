@@ -37,6 +37,9 @@ Nothing at the moment.
 
 ## Done
 
+- avocado 0.4.2 (netmail apart from the mailbox, `netmail_level`) and
+  motoss 0.4.3 (local netmail to the node itself stays here): Dockerfile
+  tags, image name and go.mod; the reference shows `bbs.netmail_level`.
 - avocado 0.4.1 (private messages in a local area of their own): the
   Dockerfile tag, image name and go.mod; the reference declares
   BBS.PRIVATE in tosser.areas (type: local) and shows

@@ -1011,6 +1011,11 @@ bbs:
   # The level needed to write private messages to other callers.
   # Default: validated_level.
   # private_level: 20
+  # The level needed to read FidoNet netmail on the BBS (Netmail, E in the
+  # main menu): netmail to and from the caller's name at the node's
+  # addresses; the sysop reads all of it. The mailbox has only private
+  # messages between callers. Default: 255, the sysop only.
+  # netmail_level: 255
   # The local area private messages are kept in, apart from netmail (a
   # local area never leaves the node). avocado creates it when missing and
   # does not list it with the other areas; one of that tag that is not

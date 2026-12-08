@@ -2,7 +2,7 @@
 
 FROM golang:1.25-alpine AS build
 RUN apk add --no-cache git
-ARG AVOCADO_VERSION=v0.4.1
+ARG AVOCADO_VERSION=v0.4.2
 RUN git clone --depth 1 --branch "$AVOCADO_VERSION" https://github.com/uncleeugene/avocado.git /src/avocado \
  && cd /src/avocado \
  && CGO_ENABLED=0 go build -trimpath -ldflags "-s -w" -o /out/avocado .
