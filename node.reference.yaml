@@ -787,11 +787,15 @@ tosser:
   # --- Netmail routing -------------------------------------------------------------
   # The first route whose pattern matches decides (* any characters, ? one).
   # via: a link, or host, hub, boss, noroute. flavor as in link_defaults.
-  # Without a match, netmail to a link goes straight to it.
+  # Without a match, netmail to a link goes straight to it. Netmail to one of
+  # node.addresses is never routed: it stays here.
   routes:
+    # Every point of the node, each holding its own: noroute sends a letter
+    # to its destination itself (a point among the links gets it with the
+    # link's password). Before the catch-all, which would take it first.
     - flavor: hold
-      via: 2:5083/85.1
-      to: [2:5083/85.1]
+      via: noroute
+      to: ["2:5083/85.*"]
     - flavor: crash
       via: hub
       to: [2:5020/*]
