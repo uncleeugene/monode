@@ -37,8 +37,11 @@ Nothing at the moment.
 
 ## Done
 
+- The reference routes every point (2:5083/85.*) with `via: noroute`,
+  `flavor: hold`, before the catch-all, and says netmail to the node's own
+  addresses is never routed (motoss 0.4.3). After 0.2.0 (PR #9).
 - monode 0.2.0: momail 0.8.3-alpha, motoss 0.4.3, moread 0.7.0,
-  avocado 0.4.3. PR #9 (the reference's point route) is not in it.
+  avocado 0.4.3.
 - moread 0.7.0 and avocado 0.4.3 (ftnkit 0.1.1: CHRS IBMPC read as
   CP866, not CP437; moread's charset pickers in the reader and editor):
   compose tags, image names, the Dockerfile tag and go.mod.
