@@ -37,6 +37,9 @@ Nothing at the moment.
 
 ## Done
 
+- The reference routes every point (2:5083/85.*) with `via: noroute`,
+  `flavor: hold`, before the catch-all, and says netmail to the node's own
+  addresses is never routed (motoss 0.4.3).
 - avocado 0.4.2 (netmail apart from the mailbox, `netmail_level`) and
   motoss 0.4.3 (local netmail to the node itself stays here): Dockerfile
   tags, image name and go.mod; the reference shows `bbs.netmail_level`.
