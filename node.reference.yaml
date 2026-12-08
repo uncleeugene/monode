@@ -718,6 +718,12 @@ tosser:
       type: local
       group: LOCAL
       dupe_check: "off"
+    # The BBS's private messages between callers (bbs.private_area). avocado
+    # creates it when missing; declared here it gets a description.
+    - tag: BBS.PRIVATE
+      type: local
+      description: Private messages between BBS callers
+      dupe_check: "off"
 
   # --- File echoes ---------------------------------------------------------------
   # Files that travel with a TIC (as htick does). Send your own with
@@ -1002,10 +1008,14 @@ bbs:
   # template: /home/ftn/bbs-template.tpl
   # Quoted lines wrap to this width; 0 does not wrap. Default: 72.
   # quote_margin: 72
-  # The level needed to write private messages to other callers (kept in
-  # the netmail area as received mail, so they never leave the node).
+  # The level needed to write private messages to other callers.
   # Default: validated_level.
   # private_level: 20
+  # The local area private messages are kept in, apart from netmail (a
+  # local area never leaves the node). avocado creates it when missing and
+  # does not list it with the other areas; one of that tag that is not
+  # local is refused. Default: BBS.PRIVATE.
+  # private_area: BBS.PRIVATE
   # After callers post, avocado asks for a toss (posts within 20 seconds
   # make one): through momail's API, else with the poke flag momail
   # watches. Filled in: mailer.url and token from mailer.api_port and

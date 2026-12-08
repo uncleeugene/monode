@@ -37,6 +37,10 @@ Nothing at the moment.
 
 ## Done
 
+- avocado 0.4.1 (private messages in a local area of their own): the
+  Dockerfile tag, image name and go.mod; the reference declares
+  BBS.PRIVATE in tosser.areas (type: local) and shows
+  `bbs.private_area`.
 - monode 0.1.0, the first tagged release: momail 0.8.3-alpha, motoss
   0.4.2, moread 0.6.4, avocado 0.4.0.
 - avocado 0.4.0 (files: file areas, browser and ZModem downloads):
