@@ -38,8 +38,8 @@ Nothing at the moment.
 ## Done
 
 - The momail image has momail 0.8.5-alpha's `analyze_logs.py` (and
-  python3 for it): `docker compose exec momail analyze_logs.py`. The image
-  was not built here (no Docker on this machine).
+  python3 for it): `docker compose exec momail analyze_logs.py`. monode
+  0.2.2. The image was not built here (no Docker on this machine).
 - The reference routes every point (2:5083/85.*) with `via: noroute`,
   `flavor: hold`, before the catch-all, and says netmail to the node's own
   addresses is never routed (motoss 0.4.3). monode 0.2.1 (PR #9).
