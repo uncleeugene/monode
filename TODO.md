@@ -37,6 +37,9 @@ Nothing at the moment.
 
 ## Done
 
+- moread 0.7.0 and avocado 0.4.3 (ftnkit 0.1.1: CHRS IBMPC read as
+  CP866, not CP437; moread's charset pickers in the reader and editor):
+  compose tags, image names, the Dockerfile tag and go.mod.
 - avocado 0.4.2 (netmail apart from the mailbox, `netmail_level`) and
   motoss 0.4.3 (local netmail to the node itself stays here): Dockerfile
   tags, image name and go.mod; the reference shows `bbs.netmail_level`.

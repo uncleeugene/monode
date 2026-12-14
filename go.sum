@@ -17,10 +17,10 @@ github.com/mattn/go-isatty v0.0.20/go.mod h1:W+V8PltTTMOvKvAeJH7IuucS94S2C6jfK/D
 github.com/remyoudompheng/bigfft v0.0.0-20200410134404-eec4a21b6bb0/go.mod h1:qqbHyh8v60DhA7CoWK5oRCqLrMHRGoxYCSS9EjAz6Eo=
 github.com/remyoudompheng/bigfft v0.0.0-20230129092748-24d4a6f8daec h1:W09IVJc94icq4NjY3clb7Lk8O1qJ8BdBEF8z0ibU0rE=
 github.com/remyoudompheng/bigfft v0.0.0-20230129092748-24d4a6f8daec/go.mod h1:qqbHyh8v60DhA7CoWK5oRCqLrMHRGoxYCSS9EjAz6Eo=
-github.com/uncleeugene/avocado v0.4.2 h1:LgaxzIjY26rnPePV/K3hWK3a8QWdn+8FlrjbX02dQIo=
-github.com/uncleeugene/avocado v0.4.2/go.mod h1:lb60PuP61nRz5BEK3QfAb1SlQQcX+PuFUDE7b1hbZKU=
-github.com/uncleeugene/ftnkit v0.1.0 h1:XRNmKXwHeJkJGyhUc9zEFkDjG5XiF+M4WTo4GUoui10=
-github.com/uncleeugene/ftnkit v0.1.0/go.mod h1:K2ptddWywfplYYg5eY1/1cRn06tLb7qZmeXbyW423bg=
+github.com/uncleeugene/avocado v0.4.3 h1:QFXNevA3eIiAJ7QGbMKsGil+Dlzf/FGnsMToz3fw2R0=
+github.com/uncleeugene/avocado v0.4.3/go.mod h1:OZ6rnO5Qs5PYXGJwhZDt1Y7j3ouoyHL4sqP5D3GtXuI=
+github.com/uncleeugene/ftnkit v0.1.1 h1:FCQWZcgvQ2NczWzSRRKFJIiBxqZQVd2JL6BpytQWQBo=
+github.com/uncleeugene/ftnkit v0.1.1/go.mod h1:K2ptddWywfplYYg5eY1/1cRn06tLb7qZmeXbyW423bg=
 github.com/uncleeugene/momail v0.8.3-alpha h1:jkyidDKT13x09yZ8lBDAQnF5f/igoDgC7kiM+v0G8m4=
 github.com/uncleeugene/momail v0.8.3-alpha/go.mod h1:a31qnwJSg7fPQ8A+Ezc8jYBf5Z/NoGIEjnkFs5cOPFc=
 github.com/uncleeugene/motoss v0.4.3 h1:HI+JndWXJkZIDrODDmfy/B9adLPu2iljRzVSBzczhLc=
