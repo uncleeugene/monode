@@ -37,6 +37,8 @@ Nothing at the moment.
 
 ## Done
 
+- monode 0.2.0: momail 0.8.3-alpha, motoss 0.4.3, moread 0.7.0,
+  avocado 0.4.3. PR #9 (the reference's point route) is not in it.
 - moread 0.7.0 and avocado 0.4.3 (ftnkit 0.1.1: CHRS IBMPC read as
   CP866, not CP437; moread's charset pickers in the reader and editor):
   compose tags, image names, the Dockerfile tag and go.mod.
