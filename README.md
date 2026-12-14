@@ -229,6 +229,10 @@ terminal's public address to offer them a browser link as well.
   `avocado.Dockerfile` (keep the `avocado` image's tag with it).
 - **A shell** in the mailer's container: `docker compose exec momail bash`.
   Jobs and tasks can run bash scripts.
+- **Session statistics:** `docker compose exec momail analyze_logs.py`
+  (add `--hours 48`, or `--help` for more). momail's analyzer finds
+  `/etc/ftn/node.yaml` and the session history momail keeps beside its
+  `log_file`, as momail does.
 
 ## Tests
 
