@@ -39,7 +39,7 @@ Nothing at the moment.
 
 - The reference routes every point (2:5083/85.*) with `via: noroute`,
   `flavor: hold`, before the catch-all, and says netmail to the node's own
-  addresses is never routed (motoss 0.4.3). After 0.2.0 (PR #9).
+  addresses is never routed (motoss 0.4.3). monode 0.2.1 (PR #9).
 - monode 0.2.0: momail 0.8.3-alpha, motoss 0.4.3, moread 0.7.0,
   avocado 0.4.3.
 - moread 0.7.0 and avocado 0.4.3 (ftnkit 0.1.1: CHRS IBMPC read as
